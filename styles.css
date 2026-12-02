@@ -1,4 +1,3 @@
-@charset "UTF-8";
 @font-face {
   font-family: Inter;
   src: url("static/fonts/Inter-Regular.woff2");
@@ -505,14 +504,9 @@ h1 span {
   color: #344054;
 }
 
-.project-tags,
-.store-links {
+.project-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-}
-
-.project-tags {
   gap: 24px;
   font-size: 14px;
 }
@@ -526,12 +520,6 @@ h1 span {
   width: 24px;
   color: #2d66ee;
   text-align: center;
-}
-
-.store-links img {
-  display: block;
-  max-width: 100%;
-  height: auto;
 }
 
 .stats {
@@ -726,21 +714,19 @@ h1 span {
   display: none;
 }
 .faq-list summary::after {
-  content: "+";
-  display: grid;
-  flex: 0 0 44px;
+  content: "";
+  flex: 0 0 auto;
+  width: 44px;
   height: 44px;
-  place-items: center;
   border-radius: 50%;
   color: #2d66ee;
+  background: linear-gradient(currentColor, currentColor) center/24px 2px no-repeat, linear-gradient(currentColor, currentColor) center/2px 24px no-repeat;
   box-shadow: 0 2px 6px rgba(16, 24, 40, 0.08);
-  font-size: 30px;
-  font-weight: 400;
 }
 .faq-list details[open] summary::after {
-  content: "×";
   color: #98a2b3;
   box-shadow: none;
+  transform: rotate(45deg);
 }
 .faq-list p {
   margin: 0 52px 20px 0;
@@ -946,7 +932,7 @@ h1 span {
     flex: 1 1 136px;
   }
 }
-@media (min-width: 1440px) {
+@media (min-width: 1024px) {
   .section .container,
   .faq {
     width: 85%;
@@ -1080,24 +1066,38 @@ h1 span {
     grid-column: 2;
     grid-row: 1;
   }
+  .faq-list summary {
+    padding: 28px 0;
+  }
+  .faq-list summary::after {
+    width: 60px;
+    height: 60px;
+  }
+  .faq-list details[open] summary {
+    padding-bottom: 0;
+  }
+  .faq-list p {
+    margin-right: 68px;
+  }
   .container {
     width: 85%;
   }
   .header {
     top: 24px;
-    width: 85%;
+    width: max(85%, 930px);
     max-width: 1224px;
   }
   .header-content {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     width: 100%;
     max-width: 1124px;
     min-height: 56px;
     max-height: none;
     margin: 0;
     padding: 16px 24px;
-    gap: 80px;
+    gap: 16px;
     overflow: visible;
   }
   .menu-button {
@@ -1107,7 +1107,7 @@ h1 span {
   .phone-group {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: clamp(16px, 1.67vw, 24px);
     white-space: nowrap;
   }
   .navigation {
@@ -1117,15 +1117,14 @@ h1 span {
     gap: 8px;
   }
   .header-contacts {
-    margin-left: auto;
-    gap: 24px;
+    gap: clamp(16px, 1.67vw, 24px);
   }
   .hero {
-    min-height: 900px;
-    padding: 160px 0 64px;
+    min-height: clamp(762px, 62.5vw, 900px);
+    padding: clamp(120px, 11.12vw, 160px) 0 64px;
   }
   .hero-image {
-    width: 812px;
+    width: min(56.4vw, 812px);
   }
   .hero-columns {
     left: 12%;
@@ -1148,7 +1147,7 @@ h1 span {
     margin-bottom: 64px;
   }
   .consultation {
-    width: 56%;
+    width: clamp(520px, 47vw, 676px);
     max-width: 676px;
     padding: 24px;
   }
@@ -1159,7 +1158,7 @@ h1 span {
   .form-fields {
     flex-direction: row;
     align-items: flex-end;
-    gap: 24px;
+    gap: clamp(16px, 1.67vw, 24px);
   }
   .form-fields label {
     flex: 1;
@@ -1167,7 +1166,7 @@ h1 span {
     max-width: none;
   }
   .form-fields button {
-    width: 132px;
+    width: clamp(112px, 9.2vw, 132px);
     min-height: 58px;
   }
   .services {

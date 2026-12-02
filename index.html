@@ -184,14 +184,6 @@
                             <li><strong>400%</strong> User Growth</li>
                             <li><strong>+ 200 000</strong> Active Users</li>
                         </ul>
-                        <div class="store-links">
-                            <a href="https://apps.apple.com/kz/app/i-teka/id945572681">
-                                <img src="static/img/app-store.svg" width="148" height="40" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.product.thousand.i_teka">
-                                <img src="static/img/google-play.svg" width="136" height="40" alt="Google Play">
-                            </a>
-                        </div>
                     </article>
                     <button class="blue-button more-projects" type="button" disabled>View 100 more projects</button>
                 </div>
@@ -412,7 +404,7 @@
         });
 
         window.addEventListener("resize", () => {
-            if (window.innerWidth >= 1440) setMenu(false);
+            if (getComputedStyle(menuButton).display === "none") setMenu(false);
         });
     </script>
 </body>
